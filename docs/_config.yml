@@ -1,0 +1,9 @@
+title: FMD FT61F023 / FT61F02x programmer with an ESP32
+description: Program FMD (Fremont Micro Devices) FT61F023 / FT61F02x microcontrollers with an ESP32, no FMD-Link needed. Protocol, free SDCC toolchain, public mode firmware for YonAnn locker locks.
+lang: en
+url: https://teafaris.github.io
+baseurl: /fmd-ft61f02x-programmer
+theme: jekyll-theme-cayman
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
