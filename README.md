@@ -21,6 +21,36 @@ what's in here:
 - the chip answers but reads back nonsense where only a few bits ever change: that's the read protection, a protected FT61F02x reads as `data | 0x0F9F`
 - you have a **YonAnn / Yaoan locker lock** (gym, sauna, pool, spa) with a `YA-ID002` or `V2.0` board and want public mode: [docs/yonann-lock.md](docs/yonann-lock.md)
 
+## photos and markings
+
+<p>
+<img src="docs/images/lock-inside.jpg" width="38%" alt="YonAnn RFID locker lock opened from the back, main board YA ID002 20240715">
+<img src="docs/images/ya-id002-chips.jpg" width="58%" alt="YonAnn YA-ID002 board: FT61F023 with sanded marking, Ci522 reader, TC118AH motor driver">
+</p>
+
+<p>
+<img src="docs/images/ya-id002-isp-holes.jpg" width="48%" alt="YA-ID002 lock board, FT61F023 programming holes L1-L5">
+<img src="docs/images/v2-isp-holes.jpg" width="48%" alt="YonAnn V2.0 lock board, FT61F023 programming holes L1-L5">
+</p>
+
+<p>
+<img src="docs/images/front-panel-board.jpg" width="38%" alt="YonAnn front panel board MODEL YA-SA005/015/H1">
+<img src="docs/images/front-panel-antenna.jpg" width="58%" alt="YonAnn front panel board with micro-USB and antenna coil">
+</p>
+
+| what | marking |
+|---|---|
+| MCU, SOP-16 | sanded off. it's an FMD **FT61F023** |
+| main board, blue | `YA-ID002`, date `2024...`, has the Ci522 reader |
+| main board, green, front side | `V2.0`, `2025/04/9`, no reader chip |
+| main board, back side (both kinds) | `YA ID002 20240715`. so to tell them apart look at the front |
+| RFID reader on the blue board, QFN-16 | `Ci522 A15A82` (13.56 MHz, MFRC522 clone, VersionReg `0x92`) |
+| crystal next to it | `27.120 MHz` |
+| motor driver, SOP-8 | `TC118AH CS1N23.1` |
+| front panel board (antenna, LED, micro-USB) | `MODEL:YA-SA005/015/H1`, `DATE:2023-03-15` |
+
+the micro-USB on the front panel is only emergency power for dead batteries, no data. pinouts of both boards: [docs/yonann-lock.md](docs/yonann-lock.md#pinout).
+
 ## tl;dr
 
 FT61F02x programming: 4 wires (VDD, GND, ISPCLK, ISPDAT), bits LSB first, power on, send the key `0x1CA3`, then 5-bit commands. the code protection is bit 6 of the first config word. erasing the config area clears it together with the program, then it's a normal blank chip. full command set, sequences and timings: [docs/how-it-works.md](docs/how-it-works.md).

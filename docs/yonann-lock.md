@@ -28,6 +28,10 @@ the factory firmware I had does **personal mode** only: a lock learns one wristb
 
 ## which board do you have
 
+![YonAnn locker lock opened from the back](images/lock-inside.jpg)
+
+![YonAnn YA-ID002 board, chip markings](images/ya-id002-chips.jpg)
+
 ![YonAnn YA-ID002 lock board, ISP holes L1-L5](images/ya-id002-isp-holes.jpg)
 
 ![YonAnn V2.0 lock board, ISP holes L1-L5](images/v2-isp-holes.jpg)
@@ -39,6 +43,10 @@ the factory firmware I had does **personal mode** only: a lock learns one wristb
 | reads | 13.56 MHz Mifare (UID only) | 125 kHz EM4100 (done in software by the MCU) |
 | firmware | `yonann-public-YA-ID002-v1.1.hex` | `yonann-public-V2.0-v1.0.hex` |
 | programming holes | L1-L5, left edge | L1-L5, left of the MCU, **same order** |
+
+the back side of both says `YA ID002 20240715`, look at the front. the front panel board (antenna, LED, micro-USB for emergency power only) says `MODEL:YA-SA005/015/H1`, `DATE:2023-03-15`:
+
+![YonAnn front panel board YA-SA005/015/H1](images/front-panel-board.jpg)
 
 you don't have to tell them apart yourself, the ESP does it (below). Mifare wristbands don't work on V2.0 and EM4100 ones don't work on YA-ID002.
 
