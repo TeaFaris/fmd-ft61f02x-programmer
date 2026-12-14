@@ -1,0 +1,7 @@
+# builds
+.pio/
+mcu/build/
+dist/
+__pycache__/
+# chip config backups made by fmdflash.py stay local
+backups/
